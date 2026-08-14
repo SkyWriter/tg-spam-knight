@@ -426,10 +426,14 @@ func main() {
 		return nil
 	}
 
-	// Handle text messages.
-	b.Handle(tele.OnText, handleMessage)
-	// Handle photo messages.
-	b.Handle(tele.OnPhoto, handleMessage)
+	for _, ep := range []string{
+		tele.OnText, tele.OnPhoto, tele.OnDocument, tele.OnSticker,
+		tele.OnVideo, tele.OnAnimation, tele.OnAudio, tele.OnVoice,
+		tele.OnVideoNote, tele.OnContact, tele.OnLocation, tele.OnVenue,
+		tele.OnDice, tele.OnPoll, tele.OnGame,
+	} {
+		b.Handle(ep, handleMessage)
+	}
 
 	// Handle callback queries (emoji clicks).
 	b.Handle(tele.OnCallback, func(c tele.Context) error {
