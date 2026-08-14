@@ -311,6 +311,11 @@ func main() {
 			return nil
 		}
 
+		if userID == 777000 {
+			log.Printf("User %d is a Telegram internal user. Skipping message processing.", userID)
+			return nil
+		}
+
 		// Skip specific user IDs (could be externalized to config).
 		if userID == 1105533171 || userID == 159758001 {
 			log.Printf("User %d is marked to be skipped due to TG bugs. Skipping message processing.", userID)
